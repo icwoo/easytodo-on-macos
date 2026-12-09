@@ -274,7 +274,15 @@ struct TodoListView: View {
             .buttonStyle(.plain)
             .accessibilityLabel("Open calendar")
 
-            Spacer()
+            if #available(macOS 15.0, *) {
+                Spacer()
+                    .frame(height: 32)
+                    .contentShape(Rectangle())
+                    .gesture(WindowDragGesture())
+                    .allowsWindowActivationEvents(true)
+            } else {
+                Spacer()
+            }
 
             Button(action: showHeaderQuickAdd) {
                 Image(systemName: "plus")

@@ -40,7 +40,15 @@ struct WidgetTodoView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            header
+            if #available(macOS 15.0, *) {
+                header
+                    .contentShape(Rectangle())
+                    .gesture(WindowDragGesture())
+                    .allowsWindowActivationEvents(true)
+            } else {
+                header
+            }
+
             progressBar
 
             if todayTasks.isEmpty {
